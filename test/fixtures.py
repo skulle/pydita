@@ -51,7 +51,7 @@ def outdir() -> str:
         str: Directory to write output to
     """
 
-    outdir = os.path.join(os.environ["HOME"], 'out')
+    outdir = os.path.join(os.path.expanduser("~"), 'out')
     if not os.path.exists(outdir):
         os.makedirs(outdir)
     return outdir

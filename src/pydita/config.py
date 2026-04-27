@@ -3,8 +3,9 @@
 
 import os, sys
 from io import IOBase
+from pathlib import Path
 
-homeDir: str = os.environ.get("HOME")
+homeDir: str = os.path.expanduser("~")
 buildPropertiesFile: str = ".build.properties"
 buildPropertiesPath: str = os.path.join(homeDir, buildPropertiesFile)
 otDirProperty: str = "dita.ot.dir"
