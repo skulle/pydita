@@ -8,8 +8,8 @@ from lxml import etree
 from lxml.etree import Element, _Element
 from lxml.etree import ElementTree, _ElementTree
 from lxml.etree import XMLParser
+from pathlib import Path
 from urllib.parse import urljoin, urlparse
-from urllib.request import pathname2url
 
 from pydita import config
 from pydita import loggingutils
@@ -34,7 +34,7 @@ def _ensureCatalogConfigured() -> None:
     ditaOtDir = config.getDitaOtPath()
     if ditaOtDir is not None:
         catalogPath = os.path.join(ditaOtDir, "catalog-dita.xml")
-        escaped = pathname2url(catalogPath)
+        escaped = Path(catalogPath).as_uri()
         os.environ["XML_CATALOG_FILES"] = escaped
     elif "XML_CATALOG_FILES" not in os.environ:
         import logging as _logging
